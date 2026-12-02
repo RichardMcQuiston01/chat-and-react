@@ -10,6 +10,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.0-rc.1] — 2026-12-02
+
+First release candidate for 1.0.0, for `@richardmcquiston01/chat-and-react-core`, `-adapters` and `@richardmcquiston01/chat-and-react`. It is published under the `next` npm tag, so `npm install` still gets 0.12.1 until 1.0.0. From 1.0.0 the library follows the rules in [Versioning, Support and Deprecation](docs/versioning-policy.md); the release candidate is not covered by them and can change before 1.0.0. The public API is the one described in that page and in the 0.12.0 export audit: nothing in it changed since 0.12.1.
+
+### Changed
+
+- The donate and funding links (the `funding` field in `package.json`, the "Buy Me a Coffee" sections, the demo and `FUNDING.yml`) point to Ko-fi instead of Stripe
+- Depend on `@richardmcquiston01/storage-adapters` and `@richardmcquiston01/error-log-adapter` `^1.0.0` (were `^0.5.0` and `^0.2.0`). Both packages are at 1.0.0 and follow semantic versioning from now on. chat-and-react uses only their Stable exports, and its tests, including the real-Chromium browser tests, pass against them. A project that pins an older `storage-adapters` or `error-log-adapter` next to this package needs to update it.
+
+---
+
 ## [0.12.1] — 2026-10-19
 
 ### Changed
