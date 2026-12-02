@@ -8,6 +8,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Depend on `@richardmcquiston01/storage-adapters` and `@richardmcquiston01/error-log-adapter` `^1.0.0` (were `^0.5.0` and `^0.2.0`). Both packages are at 1.0.0 and follow semantic versioning from now on. chat-and-react uses only their Stable exports, and its tests, including the real-Chromium browser tests, pass against them. A project that pins an older `storage-adapters` or `error-log-adapter` next to this package needs to update it.
+
 ---
 
 ## [0.12.1] — 2026-10-19
