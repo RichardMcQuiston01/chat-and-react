@@ -10,6 +10,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.0] — 2026-12-08
+
+The first stable release of `@richardmcquiston01/chat-and-react-core`, `-adapters` and `@richardmcquiston01/chat-and-react`. It is the same code as `1.0.0-rc.1`; nothing changed in the release candidate period.
+
+From this version the library follows the rules in [Versioning, Support and Deprecation](docs/versioning-policy.md): the exports of the three packages, the schema format (`x-chat-version` `"1"`), the events and their `detail`, the CSS classes and custom properties, and the saved-data format change in a breaking way only in a major version. The support windows, the deprecation process and the supported environments are set out there too. Security problems are reported through GitHub's private vulnerability reporting ([SECURITY.md](SECURITY.md)).
+
+The library depends on `@richardmcquiston01/storage-adapters` `^1.0.1` and `@richardmcquiston01/error-log-adapter` `^1.0.0`, both stable. It asks for `storage-adapters` 1.0.1 or later because 1.0.0 had a lost-update bug in its Neo4j adapter.
+
+---
+
 ## [1.0.0-rc.1] — 2026-12-02
 
 First release candidate for 1.0.0, for `@richardmcquiston01/chat-and-react-core`, `-adapters` and `@richardmcquiston01/chat-and-react`. It is published under the `next` npm tag, so `npm install` still gets 0.12.1 until 1.0.0. From 1.0.0 the library follows the rules in [Versioning, Support and Deprecation](docs/versioning-policy.md); the release candidate is not covered by them and can change before 1.0.0. The public API is the one described in that page and in the 0.12.0 export audit: nothing in it changed since 0.12.1.
