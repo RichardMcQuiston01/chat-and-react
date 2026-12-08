@@ -4,7 +4,7 @@
 
 | [What is public](#what-is-public) | [Version numbers](#version-numbers) | [Support](#support) | [Deprecation](#deprecation) | [Schema version](#schema-version) | [Saved data](#saved-data) | [Environments](#environments) | [Prereleases](#prereleases) |
 
-> **Draft defaults.** The numbers on this page (support windows, deprecation period, environments) are proposed defaults, not promises yet. They take effect at 1.0.0. Until then the library is 0.x and any minor release may break things, as the [changelog](../CHANGELOG.md) shows.
+> **In effect from 1.0.0.** The support windows, deprecation period and environments below are the defaults set for the 1.0.0 release. Before 1.0.0 the library was 0.x and any minor release could break things, as the [changelog](../CHANGELOG.md) shows.
 
 This page says what you can rely on from 1.0.0 onward.
 

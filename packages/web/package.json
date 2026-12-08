@@ -1,6 +1,6 @@
 {
   "name": "@richardmcquiston01/chat-and-react",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "description": "A framework-agnostic Web Component that renders a chat-style form interface from a JSON schema, with branching logic and pluggable adapters.",
   "license": "Apache-2.0",
   "funding": {
@@ -53,7 +53,7 @@
     "@richardmcquiston01/chat-and-react-core": "workspace:*"
   },
   "devDependencies": {
-    "@richardmcquiston01/storage-adapters": "^1.0.0",
+    "@richardmcquiston01/storage-adapters": "^1.0.1",
     "happy-dom": "^14.0.0",
     "tsup": "^8.5.1",
     "vitest": "^1.6.0"
