@@ -19,6 +19,15 @@ function failing(
   };
 }
 
+/**
+ * Hides `subscribe`, so a tab hears nothing about another tab's write until it tries to
+ * save: what a `storage` event that has not arrived yet looks like.
+ */
+function deaf(adapter: StorageAdapter): StorageAdapter {
+  const { subscribe: _subscribe, ...rest } = adapter;
+  return rest;
+}
+
 describe('AdapterSessionManager', () => {
   it('creates a session id and keeps it across managers', async () => {
     const adapter = memoryAdapter();
@@ -195,6 +204,22 @@ describe('AdapterSessionManager', () => {
     await tabB.flush();
 
     const reloaded = await AdapterSessionManager.create(adapter);
+    expect(reloaded.loadInput('qa')).toBe('from A');
+    expect(reloaded.loadInput('qb')).toBe('from B');
+    expect(tabB.loadInput('qa')).toBe('from A');
+  });
+
+  it('does not overwrite a record that another tab created and this tab has not heard about', async () => {
+    const shared = memoryAdapter();
+    const tabA = await AdapterSessionManager.create(deaf(shared));
+    const tabB = await AdapterSessionManager.create(deaf(shared));
+    // Both tabs started with nothing stored. A saves first; B has not been told.
+    tabA.saveInput('qa', 'from A');
+    await tabA.flush();
+    tabB.saveInput('qb', 'from B');
+    await tabB.flush();
+
+    const reloaded = await AdapterSessionManager.create(shared);
     expect(reloaded.loadInput('qa')).toBe('from A');
     expect(reloaded.loadInput('qb')).toBe('from B');
     expect(tabB.loadInput('qa')).toBe('from A');
