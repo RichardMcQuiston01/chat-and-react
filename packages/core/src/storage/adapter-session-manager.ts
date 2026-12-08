@@ -9,6 +9,14 @@ import type { AnswerMap, ChatError } from '../types.js';
 const KEY_SESSION = 'car:session-id';
 const keyRecord = (sessionId: string): string => `car:session:${sessionId}`;
 
+/**
+ * The revision sent when this tab believes nothing is stored. No adapter hands out a revision
+ * like it, so the write is refused with `conflict` if another tab created the record in the
+ * meantime (and this tab merges and retries), and creates the record when nothing is there.
+ * Leaving the revision out instead would replace whatever the other tab wrote.
+ */
+const NOTHING_STORED = 'nothing-stored';
+
 /** After this many revision conflicts in a row, a save is abandoned and reported. */
 const MAX_CONFLICT_RETRIES = 3;
 
@@ -249,7 +257,7 @@ export class AdapterSessionManager implements SessionStore {
     const result: StoreResult<StoredValue> = await this.adapter.set(
       keyRecord(this.sessionId),
       JSON.stringify(this.record),
-      { signal: this.signal, ifRevision: this.revision },
+      { signal: this.signal, ifRevision: this.revision ?? NOTHING_STORED },
     );
     if (result.ok) {
       this.revision = result.value.revision;

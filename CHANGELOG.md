@@ -12,7 +12,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [1.0.0] — 2026-12-08
 
-The first stable release of `@richardmcquiston01/chat-and-react-core`, `-adapters` and `@richardmcquiston01/chat-and-react`. It is the same code as `1.0.0-rc.1`; nothing changed in the release candidate period.
+The first stable release of `@richardmcquiston01/chat-and-react-core`, `-adapters` and `@richardmcquiston01/chat-and-react`. It is the same code as `1.0.0-rc.1` apart from one fix.
+
+### Fixed
+
+- Two tabs that both start with nothing saved for a form could lose answers. If one tab saved before the other had heard about it (the browser's `storage` event had not arrived yet), the second tab's first save replaced the record the first tab had just written, so the first tab's answers were gone. A tab that believes nothing is stored now writes only if that is still true; otherwise it merges with the other tab's record and tries again, as it already did when the record existed. This affects `AdapterSessionManager`, so any form with a storage adapter set through `setStorageAdapter()`.
 
 From this version the library follows the rules in [Versioning, Support and Deprecation](docs/versioning-policy.md): the exports of the three packages, the schema format (`x-chat-version` `"1"`), the events and their `detail`, the CSS classes and custom properties, and the saved-data format change in a breaking way only in a major version. The support windows, the deprecation process and the supported environments are set out there too. Security problems are reported through GitHub's private vulnerability reporting ([SECURITY.md](SECURITY.md)).
 
